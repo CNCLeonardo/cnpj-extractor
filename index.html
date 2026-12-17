@@ -168,7 +168,7 @@ function normalizeOCRChunk(s) {
 function extractCandidates(text) {
   const found = new Set();
   const source = String(text || '').replace(/\u00a0/g,' ');
-  const formatted = /(?:\bCNPJ\b\s*[:\-]?\s*)?([0-9OoQqIl|SsBb]{2}\s*[.\-]?\s*[0-9OoQqIl|SsBb]{3}\s*[.\-]?\s*[0-9OoQqIl|SsBb]{3}\s*[\/\\\-]?\s*[0-9OoQqIl|SsBb]{4}\s*[-.]?\s*[0-9OoQqIl|SsBb]{2})/gi;
+  const formatted = /(?:\bCNPJ\b\s*[:\-]?\s*)?([0-9OoQqIl|SsBb]{2}\s*[.\-]?\s*[0-9OoQqIl|SsBb]{3}\s*[.\-]?\s*[0-9OoQqIl|SsBb]{3}\s*[.\/\\\-]?\s*[0-9OoQqIl|SsBb]{4}\s*[-.]?\s*[0-9OoQqIl|SsBb]{2})/gi;
   for (const m of source.matchAll(formatted)) {
     const digits = normalizeOCRChunk(m[1]).replace(/\D/g,'');
     if (digits.length === 14) found.add(digits);
